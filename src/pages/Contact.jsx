@@ -9,7 +9,7 @@ import { PAGES } from '../data/seo.js'
 import { FORM_OPTIONS } from '../data/services.js'
 import { BIZ } from '../data/business.js'
 
-// Submission mode is chosen from build-time env vars:
+// Submission mode is chosen from build-time env vars (see README):
 //   VITE_FORM_ENDPOINT  -> POSTs JSON to a form service (e.g. Formspree) and reports the real result
 //   VITE_CONTACT_EMAIL  -> opens the visitor's email app with the message filled in
 //   neither             -> prepares the message to copy, and points to the phone. Nothing is ever
@@ -106,7 +106,7 @@ export default function Contact() {
             <h2>Send a message</h2>
             {import.meta.env.DEV && MODE === 'copy' && (
               <p className="form-dev">
-                Dev note: no form backend is configured. Set VITE_FORM_ENDPOINT or VITE_CONTACT_EMAIL.
+                Dev note: no form backend is configured. Set VITE_FORM_ENDPOINT or VITE_CONTACT_EMAIL (see README).
               </p>
             )}
 
@@ -116,7 +116,7 @@ export default function Contact() {
                 <p>Thank you. We’ll get back to you. For anything urgent, call {BIZ.phone}.</p>
               </div>
             ) : (
-              <form onSubmit={onSubmit}>
+              <form onSubmit={onSubmit} noValidate={false}>
                 <div className="field">
                   <label htmlFor="name">Name</label>
                   <input id="name" name="name" type="text" autoComplete="name" required />

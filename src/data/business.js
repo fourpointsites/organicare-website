@@ -1,6 +1,6 @@
 // Single source of truth for business facts. Edit here and the whole site updates.
 // Sources: the business's claimed Yelp listing (services, hours, pickup/delivery) and
-// public directories (address, phone).
+// public directories (address, phone). See README.md > "Verify before launch".
 
 export const BIZ = {
   name: 'OrganiCare Dry Cleaners',
