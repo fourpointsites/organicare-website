@@ -40,3 +40,29 @@ export const NAV = [
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ]
+
+// ---------------------------------------------------------------------------------------------
+// TURNAROUND TIMES: NOT YET CONFIRMED WITH THE SHOP.
+// No public listing gives these, so none are invented. Call (925) 687-6969, then fill them in
+// below. Anything left as null shows honest fallback copy ("Ask for a ready time at drop-off").
+// Keys match the service slugs in services.js. Examples of what to write:
+//   'dry-cleaning': 'Ready next business day'
+//   rush: 'Same-day available if dropped off by 9 am'
+// ---------------------------------------------------------------------------------------------
+export const TURNAROUND = {
+  'dry-cleaning': null,
+  alterations: null,
+  'shoe-repair': null,
+  'garment-care': null,
+  rush: null, // optional: shown as an extra line only when set
+}
+
+// Free pickup & delivery for dry cleaning and alterations is listed by the business itself.
+// The details below are NOT published anywhere we could verify. Fill in what the shop confirms;
+// null fields show "call to confirm" copy, and `minimum` is hidden until set.
+export const PICKUP_DELIVERY = {
+  area: null, // e.g. 'Walnut Creek and Lafayette'
+  days: null, // e.g. 'Monday to Friday'
+  schedule: null, // e.g. 'Call by 10 am for next-day pickup'
+  minimum: null, // e.g. '$30 minimum'
+}

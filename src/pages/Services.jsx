@@ -1,12 +1,17 @@
-import { Phone } from 'lucide-react'
+import { Clock, Truck } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import Seo from '../components/Seo.jsx'
 import PageHero from '../components/PageHero.jsx'
 import Photo from '../components/Photo.jsx'
 import Button from '../components/Button.jsx'
+import PickupDelivery from '../components/PickupDelivery.jsx'
+import { FALLBACK } from '../sections/Turnaround.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { PAGES } from '../data/seo.js'
-import { PICKUP, SERVICES } from '../data/services.js'
-import { BIZ } from '../data/business.js'
+import { SERVICES } from '../data/services.js'
+import { TURNAROUND } from '../data/business.js'
+
+const PICKUP_SLUGS = ['dry-cleaning', 'alterations']
 
 export default function Services() {
   return (
@@ -28,6 +33,25 @@ export default function Services() {
                 <p className="svc__num">{s.num}</p>
                 <h2>{s.title}</h2>
                 <p className="svc__lead">{s.lead}</p>
+
+                {s.slug in TURNAROUND && (
+                  <div className="svc__facts">
+                    <p className="svc__time">
+                      <Clock size={18} strokeWidth={1.4} aria-hidden="true" />
+                      <strong>Turnaround</strong>
+                      <span className={TURNAROUND[s.slug] ? '' : 'is-ask'}>{TURNAROUND[s.slug] || FALLBACK}</span>
+                    </p>
+                    {PICKUP_SLUGS.includes(s.slug) && (
+                      <p className="svc__time">
+                        <Truck size={18} strokeWidth={1.4} aria-hidden="true" />
+                        <strong>Pickup &amp; delivery</strong>
+                        <span>
+                          Free. <Link to="/services#pickup">See how it works</Link>
+                        </span>
+                      </p>
+                    )}
+                  </div>
+                )}
 
                 <div className="svc__cols">
                   <div>
@@ -55,18 +79,7 @@ export default function Services() {
           </section>
         ))}
 
-        <section className="svc-pickup">
-          <Reveal className="wrap svc-pickup__inner">
-            <div>
-              <p className="eyebrow eyebrow--light">Convenience</p>
-              <h2>{PICKUP.title}</h2>
-              <p>{PICKUP.text}</p>
-            </div>
-            <Button href={`tel:${BIZ.tel}`} variant="light" icon={<Phone size={16} strokeWidth={1.5} aria-hidden="true" />}>
-              {BIZ.phone}
-            </Button>
-          </Reveal>
-        </section>
+        <PickupDelivery />
       </div>
     </>
   )

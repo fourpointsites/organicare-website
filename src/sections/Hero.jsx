@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import Photo from '../components/Photo.jsx'
 import Button from '../components/Button.jsx'
 import { BIZ, HOURS_SUMMARY } from '../data/business.js'
@@ -29,6 +30,7 @@ export default function Hero() {
         <div className="wrap hero__strip-inner">
           <span>{BIZ.street}, {BIZ.city}</span>
           <span>{HOURS_SUMMARY}</span>
+          <Link to="/services#pickup" className="hero__strip-link">Free pickup &amp; delivery</Link>
           <a href={`tel:${BIZ.tel}`}>{BIZ.phone}</a>
         </div>
       </div>

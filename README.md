@@ -44,3 +44,12 @@ Content was built from the business's claimed Yelp profile and public directorie
 - Another listing, "Norcal Organicare" (different phone, other address), appears in directories. This site uses (925) 687-6969 at 1545 Palos Verdes Mall as specified.
 
 All business facts live in `src/data/business.js` and `src/data/services.js`.
+
+## Turnaround and pickup/delivery details (owner to fill in)
+
+No public listing states how long dry cleaning takes, or the pickup/delivery area, days or minimum, so none are invented.
+Until they are filled in, the site shows "Ask for a ready time when you drop off" and "Call to check your address".
+
+Edit `TURNAROUND` and `PICKUP_DELIVERY` at the bottom of `src/data/business.js`. Anything set appears automatically on the
+home page and Services page (a `minimum` or `rush` line appears only when set). The business does list *free pickup and
+delivery for dry cleaning and alterations*; that part is already shown.
